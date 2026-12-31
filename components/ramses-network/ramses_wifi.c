@@ -307,6 +307,12 @@ static void wifi_check_station(struct wifi_data* ctxt)
     cfg.wifi_task_core_id = ctxt->coreID;
     ESP_ERROR_CHECK(esp_wifi_init(&cfg));
 
+    /* RF requests need a timely MQTT round trip. The gateway is mains powered. */
+    esp_err_t power_save_err = esp_wifi_set_ps(WIFI_PS_NONE);
+    if (power_save_err != ESP_OK) {
+        ESP_LOGW(TAG, "Could not disable Wi-Fi modem sleep: %s", esp_err_to_name(power_save_err));
+    }
+
     ESP_ERROR_CHECK(esp_wifi_get_config(ESP_IF_WIFI_STA, &config));
     if (config.sta.ssid[0] != '\0') {
         memcpy(param.ssid, config.sta.ssid, sizeof(param.ssid));
