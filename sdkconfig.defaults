@@ -74,6 +74,9 @@ CONFIG_MSG_LOG_LEVEL=2
 # MQTT Configuration
 CONFIG_MQTT_ROOT="RAMSES/GATEWAY"
 CONFIG_MQTT_LOG_LEVEL=2
+# Send queued RF frames without waiting a full second for broker traffic.
+CONFIG_MQTT_USE_CUSTOM_CONFIG=y
+CONFIG_MQTT_POLL_READ_TIMEOUT_MS=25
 
 # Network Configuration
 CONFIG_WIFI_LOG_LEVEL=2
